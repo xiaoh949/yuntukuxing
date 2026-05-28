@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<title th:text="${title}">行程</title>
+<style>
+@page { size: A4; margin: 2cm 1.5cm; }
+body { font-family: "Microsoft YaHei",sans-serif; color: #2d3436; line-height: 1.8; font-size: 13px; }
+h1 { color: #6c5ce7; }
+h2 { border-left: 3px solid #6c5ce7; padding-left: 10px; margin-top: 24px; }
+.stop { margin: 10px 0 10px 16px; padding: 10px 14px; border-left: 2px solid #dfe6e9; }
+.meal { margin: 6px 0 6px 32px; font-size: 12px; color: #e67e22; }
+</style>
+</head>
+<body>
+<h1 th:text="${title}">行程标题</h1>
+<p th:text="${summary}">概要</p>
+<p>目的地: <span th:text="${destination}"></span> | 共 <span th:text="${totalDays}"></span> 天 | 生成于 <span th:text="${generatedDate}"></span></p>
+
+<th:block th:if="${days != null}">
+  <th:block th:each="day : ${days}">
+    <h2>第 <span th:text="${day.dayNumber}">1</span> 天</h2>
+    <th:block th:each="stop : ${day.stops}">
+      <div class="stop">
+        <strong th:text="${stop.name}">景点</strong>
+        <span th:text="' | ' + ${stop.startTime}">09:00</span>
+        <p th:if="${stop.description}" th:text="${stop.description}">描述</p>
+      </div>
+    </th:block>
+    <th:block th:each="meal : ${day.meals}">
+      <div class="meal">
+        <span th:text="${meal.restaurantName}">餐厅</span>
+      </div>
+    </th:block>
+  </th:block>
+</th:block>
+
+<th:block th:if="${travelTips != null and not travelTips.isEmpty()}">
+  <h2>旅行贴士</h2>
+  <p th:each="tip : ${travelTips}" th:text="'· ' + ${tip}">贴士</p>
+</th:block>
+
+<th:block th:if="${packingList != null and not packingList.isEmpty()}">
+  <h2>建议携带</h2>
+  <p th:each="item : ${packingList}" th:text="${item}">物品</p>
+</th:block>
+
+<p style="text-align:center; margin-top:40px; color:#999;">由 云图酷行 AI 生成</p>
+</body>
+</html>

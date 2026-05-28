@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<title th:text="${title}">行程</title>
+<style>
+body { font-family: "Microsoft YaHei",sans-serif; color: #2d3436; background: #fafbfc; margin: 0; padding: 40px; }
+h1 { color: #6c5ce7; }
+.stop { margin: 12px 0; padding: 12px; background: #fff; border-radius: 8px; border-left: 3px solid #6c5ce7; }
+.meal { margin: 8px 0; padding: 8px 12px; background: #fffbf2; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1 th:text="${title}">行程标题</h1>
+<p th:text="${summary}">概要</p>
+<p>目的地: <span th:text="${destination}"></span> | 共 <span th:text="${totalDays}"></span> 天</p>
+
+<th:block th:if="${days != null}">
+  <th:block th:each="day : ${days}">
+    <h2>Day <span th:text="${day.dayNumber}">1</span></h2>
+    <th:block th:each="stop : ${day.stops}">
+      <div class="stop">
+        <strong th:text="${stop.name}">景点</strong>
+        <span th:text="${stop.startTime}">09:00</span>
+        <p th:if="${stop.description}" th:text="${stop.description}">描述</p>
+      </div>
+    </th:block>
+    <th:block th:each="meal : ${day.meals}">
+      <div class="meal">
+        <span th:text="${meal.restaurantName}">餐厅</span>
+      </div>
+    </th:block>
+  </th:block>
+</th:block>
+
+<th:block th:if="${travelTips != null and not travelTips.isEmpty()}">
+  <h3>旅行贴士</h3>
+  <li th:each="tip : ${travelTips}" th:text="${tip}">贴士</li>
+</th:block>
+</body>
+</html>

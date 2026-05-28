@@ -1,0 +1,29 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Build output
+target/
+.next/
+out/
+
+# Environment files with real secrets
+.env.local
+.env
+application-local.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Storage
+data/
+.claude/

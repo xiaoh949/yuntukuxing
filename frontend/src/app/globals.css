@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #6c5ce7;
+  --primary-light: #a29bfe;
+  --accent: #fd79a8;
+  --success: #00b894;
+  --warning: #fdcb6e;
+  --bg: #fafbfc;
+  --text: #2d3436;
+  --text-secondary: #636e72;
+  --border: #f1f3f4;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ant Design overrides */
+.ant-btn-primary {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe) !important;
+  border: none !important;
+}
+.ant-btn-primary:hover {
+  background: linear-gradient(135deg, #5b4bd4, #8e7cf0) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #dfe6e9; border-radius: 3px; }

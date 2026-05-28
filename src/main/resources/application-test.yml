@@ -1,0 +1,44 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:cloudtuku_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+api:
+  amap:
+    key: test-amap-key
+  qweather:
+    key: test-qweather-key
+  pexels:
+    key: test-pexels-key
+
+storage:
+  type: local
+
+generation:
+  max-daily-stops: 5
+  min-daily-stops: 2
+  max-consecutive-distance-km: 300
+  max-daily-activity-hours: 12
+  default-start-time: "09:00"
+  default-end-time: "20:00"
+  max-generation-timeout: 120s
+
+sa-token:
+  jwt-secret-key: test-jwt-secret-key-for-unit-tests
+
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: http://localhost:9999/mock
+      api-key: test-key
+      model-name: mock-model
+
+logging:
+  level:
+    cn.cloudtuku: DEBUG
